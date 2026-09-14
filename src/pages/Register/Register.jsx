@@ -40,6 +40,11 @@ export function Register() {
             // the same browser).
             navigate("/choose-language", { replace: true });
         } catch (err) {
+            // httpClient sets `status` only when the server actually
+            // answered; a network failure or timeout never gets one, hence
+            // the fallback. Deliberately nothing else from the form is
+            // sent - the status alone separates the failure modes.
+            trackEvent(ANALYTICS_EVENTS.SIGNUP_ERROR, { status: err.status ?? "network_error" });
             setError(err.message);
         } finally {
             setIsSubmitting(false);

@@ -15,6 +15,14 @@ export const ANALYTICS_EVENTS = {
     // marked as a Key Event in the GA4 UI without extra configuration.
     SIGN_UP: "sign_up",
 
+    // The other half of SIGN_UP: a submitted registration that never became
+    // an account. Carries only the HTTP status, never the submitted e-mail
+    // or password - enough to tell a rate limit (429) from a duplicate
+    // e-mail or failed validation (400/409) from the server being down
+    // (5xx) or unreachable ("network_error"), which otherwise all look
+    // identical from the outside: a signup that simply didn't happen.
+    SIGNUP_ERROR: "signup_error",
+
     LESSON_STARTED: "lesson_started",
     LESSON_COMPLETED: "lesson_completed",
 
