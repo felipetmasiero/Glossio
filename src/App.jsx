@@ -9,6 +9,7 @@ const lazyPage = (loader, name) => lazy(() => loader().then(m => ({ default: m[n
 const Landing = lazyPage(() => import("./pages/Landing/Landing"), "Landing");
 const Login = lazyPage(() => import("./pages/Login/Login"), "Login");
 const Register = lazyPage(() => import("./pages/Register/Register"), "Register");
+const Teachers = lazyPage(() => import("./pages/Teachers/Teachers"), "Teachers");
 const Home = lazyPage(() => import("./pages/Home/Home"), "Home");
 const LanguageSelection = lazyPage(() => import("./pages/LanguageSelection/LanguageSelection"), "LanguageSelection");
 const Onboarding = lazyPage(() => import("./pages/Onboarding/Onboarding"), "Onboarding");
@@ -105,6 +106,11 @@ function App() {
                   <Route
                     path="/register"
                     element={<Register />}
+                  />
+
+                  <Route
+                    path="/professores"
+                    element={<Teachers />}
                   />
 
                   <Route

@@ -21,6 +21,7 @@ export function Footer() {
                 </div>
 
                 <nav className="app-footer__links" aria-label="Links do rodapé">
+                    <Link to="/professores">Professores</Link>
                     <Link to="/about">Sobre</Link>
                     <Link to="/roadmap">Roadmap</Link>
                 </nav>

@@ -23,12 +23,14 @@ const STEPS = [
     }
 ];
 
-export function HowItWorksSection() {
+// `steps` lets another page (e.g. /professores) reuse the same numbered
+// list with its own content; the landing passes nothing and gets STEPS.
+export function HowItWorksSection({ steps = STEPS }) {
 
     return (
 
         <ol className="how-it-works">
-            {STEPS.map((step, index) => (
+            {steps.map((step, index) => (
 
                 <li className="how-it-works__step" key={step.key}>
 
