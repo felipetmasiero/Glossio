@@ -72,9 +72,12 @@ export const loginLimiter = createLimiter({
     skipSuccessfulRequests: true
 });
 
+// 20/hour per client, up from 3: a school or cursinho classroom shares one
+// public IP (and Brazilian mobile carriers put many subscribers behind one
+// too), so 3/hour locked everyone after the first few out of signup.
 export const registerLimiter = createLimiter({
     windowMs: 1 * HOUR,
-    max: 3,
+    max: 20,
     message: TOO_MANY_REGISTRATIONS
 });
 
