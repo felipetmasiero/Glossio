@@ -30,6 +30,7 @@ const STATIC_PUBLIC_ROUTES = [
     { path: "/login", changefreq: "yearly", priority: "0.3" },
     { path: "/register", changefreq: "yearly", priority: "0.3" },
     { path: "/placement-test", changefreq: "monthly", priority: "0.5" },
+    { path: "/professores", changefreq: "monthly", priority: "0.7" },
     { path: "/languages", changefreq: "monthly", priority: "0.8" }
 ];
 
