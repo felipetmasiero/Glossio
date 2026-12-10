@@ -1,3 +1,20 @@
+.testimonials {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.testimonials__count {
+  text-align: center;
+  font: var(--text-body);
+  color: var(--color-text-secondary);
+}
+
+.testimonials__count-number {
+  font: var(--text-mono-number);
+  color: var(--color-text);
+}
+
 .testimonials-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));

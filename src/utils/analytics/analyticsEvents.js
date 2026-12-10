@@ -56,6 +56,12 @@ export const ANALYTICS_EVENTS = {
     LANDING_SCROLL_DEPTH: "landing_scroll_depth",
     LANDING_FAQ_OPENED: "landing_faq_opened",
 
+    // The /professores page: same { cta, location } / { question } params
+    // as the landing's events, kept as separate names so teacher traffic
+    // can be reported on its own in GA4.
+    TEACHERS_CTA_CLICKED: "teachers_cta_clicked",
+    TEACHERS_FAQ_OPENED: "teachers_faq_opened",
+
     WEB_VITAL_MEASURED: "web_vital_measured",
 
     LISTENING_AUDIO_PLAYED: "listening_audio_played",

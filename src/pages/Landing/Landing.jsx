@@ -20,6 +20,7 @@ import { SpacedRepetitionSection } from "../../components/landing/SpacedRepetiti
 import { TestimonialsSection } from "../../components/landing/TestimonialsSection/TestimonialsSection";
 import { FaqSection } from "../../components/landing/FaqSection/FaqSection";
 import { FAQS } from "../../constants/landingFaqs";
+import { LEARNER_COUNT, TESTIMONIALS } from "../../constants/socialProof";
 import { FinalCtaSection } from "../../components/landing/FinalCtaSection/FinalCtaSection";
 
 const LANDING_JSON_LD = combineSchemas(
@@ -28,11 +29,6 @@ const LANDING_JSON_LD = combineSchemas(
     buildFaqSchema(FAQS)
 );
 
-// No real testimonial exists yet - kept empty on purpose rather than
-// fabricating quotes (see TestimonialsSection.jsx). The section below
-// simply doesn't render while this is empty; fill it in once there's real
-// data and it (and its background-tone slot) appears automatically.
-const TESTIMONIALS = [];
 
 export function Landing() {
 
@@ -141,13 +137,15 @@ export function Landing() {
                 <SpacedRepetitionSection />
             </LandingSection>
 
-            {TESTIMONIALS.length > 0 && (
+            {/* Hidden until src/constants/socialProof.js has real data -
+            nothing there is ever invented. */}
+            {(TESTIMONIALS.length > 0 || LEARNER_COUNT > 0) && (
                 <LandingSection
                     eyebrow="Depoimentos"
                     title="Quem estuda com o Glossio"
                     tone={nextTone()}
                 >
-                    <TestimonialsSection testimonials={TESTIMONIALS} />
+                    <TestimonialsSection testimonials={TESTIMONIALS} learnerCount={LEARNER_COUNT} />
                 </LandingSection>
             )}
 

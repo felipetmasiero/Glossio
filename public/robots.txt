@@ -3,6 +3,7 @@ Allow: /$
 Allow: /login
 Allow: /register
 Allow: /placement-test
+Allow: /professores
 Allow: /languages
 Allow: /lessons/language/english
 Allow: /lessons/module/english-a1

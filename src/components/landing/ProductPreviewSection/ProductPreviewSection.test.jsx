@@ -5,22 +5,26 @@ import { ProductPreviewSection } from "./ProductPreviewSection";
 
 describe("ProductPreviewSection", () => {
 
-    it("renders the three device mockup captions", () => {
+    it("renders the three screen captions", () => {
 
         render(<ProductPreviewSection />);
 
         expect(screen.getByText("Lição estruturada")).not.toBeNull();
+        expect(screen.getByText("Tradução com um clique")).not.toBeNull();
         expect(screen.getByText("Revisão espaçada")).not.toBeNull();
-        expect(screen.getByText("Recomendado para você")).not.toBeNull();
 
     });
 
-    it("marks the decorative screens as aria-hidden so only captions are announced", () => {
+    it("shows real screenshots, each with descriptive alt text", () => {
 
-        const { container } = render(<ProductPreviewSection />);
+        render(<ProductPreviewSection />);
 
-        const hiddenFrames = container.querySelectorAll("[aria-hidden='true']");
-        expect(hiddenFrames.length).toBeGreaterThan(0);
+        const images = screen.getAllByRole("img");
+        expect(images).toHaveLength(3);
+        images.forEach(image => {
+            expect(image.getAttribute("src")).toMatch(/^\/screenshots\/.+\.jpg$/);
+            expect(image.getAttribute("alt").length).toBeGreaterThan(20);
+        });
 
     });
 

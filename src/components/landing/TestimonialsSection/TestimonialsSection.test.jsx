@@ -29,4 +29,13 @@ describe("TestimonialsSection", () => {
 
     });
 
+    it("renders the learner count alone, formatted for pt-BR, when there are no quotes yet", () => {
+
+        render(<TestimonialsSection learnerCount={1250} />);
+
+        expect(screen.getByText("1.250")).not.toBeNull();
+        expect(screen.getByText(/pessoas já estudam com o Glossio/)).not.toBeNull();
+
+    });
+
 });
