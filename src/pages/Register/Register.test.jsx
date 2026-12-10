@@ -23,9 +23,9 @@ function renderRegister() {
 }
 
 function fillAndSubmit() {
-    fireEvent.change(screen.getByPlaceholderText("Nome"), { target: { value: "Ana" } });
-    fireEvent.change(screen.getByPlaceholderText("E-mail"), { target: { value: "ana@example.com" } });
-    fireEvent.change(screen.getByPlaceholderText("Senha (mínimo 8 caracteres)"), { target: { value: "senha1234" } });
+    fireEvent.change(screen.getByLabelText("Nome"), { target: { value: "Ana" } });
+    fireEvent.change(screen.getByLabelText("E-mail"), { target: { value: "ana@example.com" } });
+    fireEvent.change(screen.getByLabelText("Senha"), { target: { value: "senha1234" } });
     fireEvent.click(screen.getByRole("button", { name: /criar conta/i }));
 }
 

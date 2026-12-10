@@ -4,11 +4,16 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { Input } from "../../components/common/Input/Input";
 import { Button } from "../../components/common/Button/Button";
+import { Icon } from "../../components/common/Icon/Icon";
 import { Seo } from "../../components/common/Seo/Seo";
 import { useColdStartNotice } from "../../hooks/useColdStartNotice";
 import { trackEvent, ANALYTICS_EVENTS } from "../../utils/analytics";
 
 import "../Login/Login.css";
+
+// Same three promises the landing hero makes, so the step right after the
+// "Começar agora" click still looks like the same product.
+const TRUST_SIGNALS = ["Grátis para começar", "Sem anúncios", "Sem hábito gamificado"];
 
 export function Register() {
 
@@ -59,29 +64,48 @@ export function Register() {
 
             <Seo title="Criar conta" description="Crie sua conta gratuita no Glossio e comece a aprender um novo idioma hoje." path="/register" />
 
-            <p className="auth-page__label text-mono-label">Glossio</p>
-
-            <h1 className="auth-page__title">Criar conta</h1>
+            <header className="auth-page__header">
+                <img src="/logo.png" alt="" className="auth-page__logo" width="40" height="40" />
+                <p className="auth-page__label text-mono-label">Glossio</p>
+                <h1 className="auth-page__title">Criar conta</h1>
+                <p className="auth-page__lead">Grátis, em menos de um minuto. Depois é só escolher o idioma.</p>
+            </header>
 
             <form className="auth-page__form" onSubmit={handleSubmit}>
 
+                <label className="auth-page__field-label" htmlFor="auth-name">Nome</label>
                 <Input
+                    id="auth-name"
+                    name="name"
                     type="text"
-                    placeholder="Nome"
+                    autoComplete="name"
+                    required
+                    placeholder="Seu nome"
                     value={name}
                     onChange={event => setName(event.target.value)}
                 />
 
+                <label className="auth-page__field-label" htmlFor="auth-email">E-mail</label>
                 <Input
+                    id="auth-email"
+                    name="email"
                     type="email"
-                    placeholder="E-mail"
+                    autoComplete="email"
+                    required
+                    placeholder="voce@exemplo.com"
                     value={email}
                     onChange={event => setEmail(event.target.value)}
                 />
 
+                <label className="auth-page__field-label" htmlFor="auth-password">Senha</label>
                 <Input
+                    id="auth-password"
+                    name="password"
                     type="password"
-                    placeholder="Senha (mínimo 8 caracteres)"
+                    autoComplete="new-password"
+                    required
+                    minLength={8}
+                    placeholder="Mínimo de 8 caracteres"
                     value={password}
                     onChange={event => setPassword(event.target.value)}
                 />
@@ -103,6 +127,15 @@ export function Register() {
             <p className="auth-page__switch">
                 Já tem uma conta? <Link to="/login">Entrar</Link>
             </p>
+
+            <ul className="auth-page__trust" aria-label="Por que confiar no Glossio">
+                {TRUST_SIGNALS.map(signal => (
+                    <li key={signal}>
+                        <Icon name="check" size={14} />
+                        {signal}
+                    </li>
+                ))}
+            </ul>
 
         </div>
 
