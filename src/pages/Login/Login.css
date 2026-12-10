@@ -39,3 +39,8 @@
 .auth-page__switch a:hover {
   color: var(--color-primary-hover);
 }
+
+.auth-page__notice {
+  font: var(--text-small);
+  color: var(--color-text-secondary);
+}

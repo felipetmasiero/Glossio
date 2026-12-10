@@ -63,3 +63,15 @@ export async function request(path, { token: explicitToken, timeoutMs = TIMEOUT_
 
     return data;
 }
+
+// Fire-and-forget ping so a sleeping Render instance starts booting while
+// the visitor is still typing, instead of only once they press submit.
+// /health lives at the server root, outside /api. Errors are ignored: this
+// is purely a head start, the real request has its own timeout and message.
+export function warmUpServer() {
+    try {
+        fetch(`${new URL(API_URL).origin}/health`, { mode: "no-cors" }).catch(() => {});
+    } catch {
+        // Unparseable API_URL - nothing to warm up.
+    }
+}

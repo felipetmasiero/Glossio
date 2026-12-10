@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 
-import { request } from "./httpClient";
+import { request, warmUpServer } from "./httpClient";
 
 function jsonResponse(status, body) {
     return {
@@ -149,6 +149,17 @@ describe("httpClient request", () => {
         await request("/anything", { timeoutMs: 60000 });
 
         expect(fetchMock.mock.calls[0][1]).not.toHaveProperty("timeoutMs");
+
+    });
+
+    it("warmUpServer pings /health at the server root and swallows failures", async () => {
+
+        const fetchMock = vi.fn().mockRejectedValue(new TypeError("Failed to fetch"));
+        vi.stubGlobal("fetch", fetchMock);
+
+        expect(() => warmUpServer()).not.toThrow();
+
+        expect(fetchMock.mock.calls[0][0]).toMatch(/^https?:\/\/[^/]+\/health$/);
 
     });
 

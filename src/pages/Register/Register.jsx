@@ -5,6 +5,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { Input } from "../../components/common/Input/Input";
 import { Button } from "../../components/common/Button/Button";
 import { Seo } from "../../components/common/Seo/Seo";
+import { useColdStartNotice } from "../../hooks/useColdStartNotice";
 import { trackEvent, ANALYTICS_EVENTS } from "../../utils/analytics";
 
 import "../Login/Login.css";
@@ -19,6 +20,7 @@ export function Register() {
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const isServerWaking = useColdStartNotice(isSubmitting);
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -85,6 +87,12 @@ export function Register() {
                 />
 
                 {error && <p className="auth-page__error" role="alert">{error}</p>}
+
+                {isServerWaking && (
+                    <p className="auth-page__notice" role="status">
+                        Acordando o servidor… Na primeira visita isso pode levar até um minuto. Não feche a página.
+                    </p>
+                )}
 
                 <Button type="submit" disabled={isSubmitting}>
                     {isSubmitting ? "Criando conta..." : "Criar conta"}
