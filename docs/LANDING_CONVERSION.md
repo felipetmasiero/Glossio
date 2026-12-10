@@ -20,18 +20,13 @@ O hero (`HeroSection`) é a exceção: layout próprio, não passa pelo
 `LandingSection` (não tem o padrão eyebrow/título/tom que o resto da página
 segue).
 
-## Por que não há screenshots de verdade
+## Capturas de tela
 
-Não havia ferramenta de captura de tela/browser disponível para gerar
-screenshots fotográficos reais do app rodando. Em vez de um ícone genérico
-de banco de imagens, `ProductPreviewSection` +
-`src/components/landing/DeviceFrameMockup` recriam 3 telas reais
-(lição, flashcard, dashboard) reaproveitando as classes/tokens de verdade
-do design system (`.paper-ruled`, `.clickable-word--flash`, `.card--notch`)
-— é a UI real, só que estática. Quando houver uma forma de gerar
-screenshots reais, é só substituir o conteúdo de cada
-`<DeviceFrameMockup>` por uma `<img>`; a legenda/estrutura acessível não
-muda.
+`ProductPreviewSection` mostra 3 capturas reais do app (lição, verbete
+aberto com um clique, ficha na revisão), feitas num celular de 390px contra
+um backend local com uma conta descartável. Os arquivos ficam em
+`public/screenshots/` (JPEG, 520px de largura = 2x a moldura de 260px).
+Para atualizar, basta substituir os arquivos mantendo nome e largura.
 
 ## Depoimentos
 

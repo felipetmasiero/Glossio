@@ -1,56 +1,38 @@
-import { Icon } from "../../common/Icon/Icon";
 import { DeviceFrameMockup } from "../DeviceFrameMockup/DeviceFrameMockup";
 
 import "./ProductPreviewSection.css";
 
-// Not photographic screenshots (no browser/screenshot tooling was
-// available while building this) - each mockup reuses the app's real
-// classes/tokens (.paper-ruled, .clickable-word--flash, .card--notch) so
-// what's shown here matches the actual product, not a generic stock
-// illustration. See docs/LANDING_CONVERSION.md.
+// Real screenshots of the app, taken at a 390px phone viewport against a
+// local backend with a throwaway account (first English A1 lesson, a word
+// opened from its dialogue, and the review session for words saved from
+// it). To refresh them, replace the files in public/screenshots/ keeping
+// the same 520px width.
+const SCREENS = [
+    {
+        label: "Lição estruturada",
+        src: "/screenshots/app-lesson.jpg",
+        alt: "Tela da lição Cumprimentos, Inglês A1: lição 1 de 12, duração de 8 minutos e lista de objetivos."
+    },
+    {
+        label: "Tradução com um clique",
+        src: "/screenshots/app-word-popup.jpg",
+        alt: "Verbete aberto sobre um diálogo da lição: Nice to meet you, Prazer em conhecer você, com o botão Adicionar às fichas."
+    },
+    {
+        label: "Revisão espaçada",
+        src: "/screenshots/app-flashcard-review.jpg",
+        alt: "Ficha 1 de 5 no modo de estudo, mostrando bom dia, com os botões De novo, Bom e Fácil."
+    }
+];
+
 export function ProductPreviewSection() {
 
     return (
 
         <div className="product-preview">
-
-            <DeviceFrameMockup label="Lição estruturada">
-                <p className="product-preview__lesson paper-ruled text-reading">
-                    I would like to{" "}
-                    <span className="clickable-word clickable-word--flash">order</span>{" "}
-                    a coffee, please.
-                </p>
-            </DeviceFrameMockup>
-
-            <DeviceFrameMockup label="Revisão espaçada">
-                <div className="product-preview__flashcards">
-                    <div className="card card--notch product-preview__flashcard product-preview__flashcard--back" />
-                    <div className="card card--notch product-preview__flashcard product-preview__flashcard--front">
-                        <span className="text-mono-label">order</span>
-                        <h3>pedir</h3>
-                    </div>
-                </div>
-            </DeviceFrameMockup>
-
-            <DeviceFrameMockup label="Recomendado para você">
-                <div className="product-preview__dashboard">
-                    <div className="product-preview__rec-item">
-                        <span className="product-preview__rec-icon"><Icon name="book" size={16} /></span>
-                        <span>
-                            <strong>Revisar: Greetings</strong>
-                            <small>Você acertou 52% nesta lição.</small>
-                        </span>
-                    </div>
-                    <div className="product-preview__rec-item">
-                        <span className="product-preview__rec-icon"><Icon name="clock" size={16} /></span>
-                        <span>
-                            <strong>8 fichas atrasadas</strong>
-                            <small>Sem revisar há 8 dias.</small>
-                        </span>
-                    </div>
-                </div>
-            </DeviceFrameMockup>
-
+            {SCREENS.map(screen => (
+                <DeviceFrameMockup key={screen.src} {...screen} />
+            ))}
         </div>
 
     );
