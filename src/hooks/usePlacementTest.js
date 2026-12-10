@@ -4,6 +4,7 @@ import { PlacementTestRepository } from "../repositories/PlacementTestRepository
 import { ModuleRepository } from "../utils/courses/ModuleRepository";
 import { calculatePlacementResult } from "../utils/placementTest/calculatePlacementResult";
 import { PlacementTestStorage } from "../utils/placementTest/placementTestStorage";
+import { trackEvent, ANALYTICS_EVENTS } from "../utils/analytics";
 
 const STEPS = {
     LANGUAGE: "language",
@@ -72,6 +73,11 @@ export function usePlacementTest() {
         };
 
         PlacementTestStorage.saveResult(language, fullResult);
+
+        trackEvent(ANALYTICS_EVENTS.PLACEMENT_TEST_COMPLETED, {
+            language,
+            level: computed.recommendedLevel
+        });
 
         setResult(fullResult);
         setStep(STEPS.RESULT);

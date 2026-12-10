@@ -10,6 +10,12 @@ export const ANALYTICS_EVENTS = {
 
     LANGUAGE_SELECTED: "language_selected",
 
+    // Fires when someone finishes the placement quiz and sees a result -
+    // the landing's "Já sabe um pouco? Faça um teste" CTA is already
+    // counted by LANDING_CTA_CLICKED, but that only measures the click,
+    // not how many actually finish.
+    PLACEMENT_TEST_COMPLETED: "placement_test_completed",
+
     // GA4's own recommended event name for account creation - naming it
     // exactly "sign_up" (rather than a custom name) is what lets it be
     // marked as a Key Event in the GA4 UI without extra configuration.
