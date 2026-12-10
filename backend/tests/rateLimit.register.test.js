@@ -9,10 +9,10 @@ import { makeTestCredentials } from "./helpers.js";
 // test file's registration calls.
 describe("Rate limiting - register (429)", () => {
 
-    it("limits registration to 3 per hour from the same source", async () => {
+    it("limits registration to 20 per hour from the same source", async () => {
         let lastResponse;
 
-        for (let i = 0; i < 4; i++) {
+        for (let i = 0; i < 21; i++) {
             const creds = makeTestCredentials(`reglimit-${i}`);
             lastResponse = await request(app).post("/api/auth/register").send(creds);
         }

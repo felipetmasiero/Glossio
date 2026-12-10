@@ -4,7 +4,12 @@ import { signToken } from "../utils/jwt.js";
 import { HttpError } from "../utils/HttpError.js";
 import { requireString, requireEmail, requirePassword, optionalString } from "../utils/validators.js";
 
+// Existing accounts were hashed at cost 12 and the timing-safety dummy below
+// stays at 12 to match them. New registrations use 10 (~4x faster): on
+// Render's free CPU, cost 12 made signup take several seconds. bcrypt stores
+// the cost inside each hash, so login works for both.
 const SALT_ROUNDS = 12;
+const REGISTER_SALT_ROUNDS = 10;
 
 // Precomputed once at startup (never matches any real password) so a login
 // attempt for an email that doesn't exist still pays bcrypt's comparison
@@ -30,7 +35,7 @@ export async function registerUser({ name, email, password, preferredLanguage })
         throw new HttpError(409, "Já existe uma conta com este e-mail.");
     }
 
-    const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
+    const passwordHash = await bcrypt.hash(password, REGISTER_SALT_ROUNDS);
 
     const user = await prisma.user.create({
         data: {
