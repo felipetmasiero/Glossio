@@ -2,6 +2,14 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000/api";
 const TOKEN_KEY = "authToken";
 const TIMEOUT_MS = 15000;
 
+// Render's free plan puts the backend to sleep after ~15 idle minutes, and
+// the first request after that takes 30-50s while it boots. 15s is fine for
+// a warm server, but for signup/login (the first request a new visitor
+// ever makes) it gave up mid-boot, showed a timeout, and could even leave
+// a half-finished signup behind (the server created the account after the
+// browser stopped waiting, so the retry got "e-mail already exists").
+export const COLD_START_TIMEOUT_MS = 60000;
+
 // Single shared request helper for every API module - previously each of
 // progressApi/lessonProgressApi/flashcardApi/videoProgressApi/eventsApi/
 // userApi/authApi duplicated its own near-identical version of this
@@ -10,12 +18,12 @@ const TIMEOUT_MS = 15000;
 // user saw for the same underlying problem depended on which endpoint they
 // happened to hit. This is the one place that now standardizes it: a lost
 // connection, a timeout, and a 5xx all get a consistent, Portuguese message.
-export async function request(path, { token: explicitToken, ...options } = {}) {
+export async function request(path, { token: explicitToken, timeoutMs = TIMEOUT_MS, ...options } = {}) {
 
     const token = explicitToken ?? localStorage.getItem(TOKEN_KEY);
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
     let response;
 
@@ -54,4 +62,16 @@ export async function request(path, { token: explicitToken, ...options } = {}) {
     }
 
     return data;
+}
+
+// Fire-and-forget ping so a sleeping Render instance starts booting while
+// the visitor is still typing, instead of only once they press submit.
+// /health lives at the server root, outside /api. Errors are ignored: this
+// is purely a head start, the real request has its own timeout and message.
+export function warmUpServer() {
+    try {
+        fetch(`${new URL(API_URL).origin}/health`, { mode: "no-cors" }).catch(() => {});
+    } catch {
+        // Unparseable API_URL - nothing to warm up.
+    }
 }

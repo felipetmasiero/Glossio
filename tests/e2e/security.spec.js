@@ -50,8 +50,8 @@ test.describe("Security hardening", () => {
         });
 
         await page.goto("/login");
-        await page.getByPlaceholder("E-mail", { exact: true }).fill("someone@example.com");
-        await page.getByPlaceholder("Senha", { exact: true }).fill("whatever-password");
+        await page.getByLabel("E-mail", { exact: true }).fill("someone@example.com");
+        await page.getByLabel("Senha", { exact: true }).fill("whatever-password");
         await page.getByRole("button", { name: "Entrar", exact: true }).click();
 
         await expect(page.getByRole("alert")).toHaveText("Muitas tentativas de login. Tente novamente mais tarde.");
@@ -67,8 +67,8 @@ test.describe("Security hardening", () => {
         });
 
         await page.goto("/login");
-        await page.getByPlaceholder("E-mail", { exact: true }).fill("someone@example.com");
-        await page.getByPlaceholder("Senha", { exact: true }).fill("whatever-password");
+        await page.getByLabel("E-mail", { exact: true }).fill("someone@example.com");
+        await page.getByLabel("Senha", { exact: true }).fill("whatever-password");
         await page.getByRole("button", { name: "Entrar", exact: true }).click();
 
         const alertText = await page.getByRole("alert").textContent();

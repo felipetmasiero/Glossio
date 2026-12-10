@@ -20,8 +20,8 @@ export function makeTestUser(label = "user") {
     };
 }
 
-export async function fillAuthField(page, placeholder, value) {
-    await page.getByPlaceholder(placeholder, { exact: true }).fill(value);
+export async function fillAuthField(page, label, value) {
+    await page.getByLabel(label, { exact: true }).fill(value);
 }
 
 /** Fills and submits the registration form. Leaves the caller to await navigation. */
@@ -29,7 +29,7 @@ export async function submitRegisterForm(page, user) {
     await page.goto("/register");
     await fillAuthField(page, "Nome", user.name);
     await fillAuthField(page, "E-mail", user.email);
-    await fillAuthField(page, "Senha (mínimo 8 caracteres)", user.password);
+    await fillAuthField(page, "Senha", user.password);
     await page.getByRole("button", { name: "Criar conta" }).click();
 }
 

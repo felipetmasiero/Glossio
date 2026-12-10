@@ -9,7 +9,11 @@ export function Input({
   type = "text",
   icon = null,
   disabled = false,
-  ariaLabel
+  ariaLabel,
+  name,
+  autoComplete,
+  required,
+  minLength
 }) {
 
   return (
@@ -26,6 +30,10 @@ export function Input({
         onChange={onChange}
         placeholder={placeholder}
         disabled={disabled}
+        name={name}
+        autoComplete={autoComplete}
+        required={required}
+        minLength={minLength}
         aria-label={ariaLabel || (!id ? placeholder : undefined)}
       />
 

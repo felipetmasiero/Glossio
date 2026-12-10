@@ -1,13 +1,34 @@
+/* Shared by Login and Register. Mirrors the landing hero (centered column,
+   logo + mono wordmark + display title + lead) so the step after the
+   "Começar agora" click reads as the same product, with the form itself on
+   a flat bordered card (DESIGN.md: border at rest, no shadow). */
 .auth-page {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  align-items: stretch;
+  gap: var(--space-5);
   max-width: var(--content-width-sm);
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-7);
+}
+
+.auth-page__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+}
+
+.auth-page__logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  margin-bottom: var(--space-2);
 }
 
 .auth-page__label {
   color: var(--color-primary);
-  margin-bottom: calc(-1 * var(--space-4));
 }
 
 .auth-page__title {
@@ -16,10 +37,32 @@
   color: var(--color-text);
 }
 
+.auth-page__lead {
+  font: var(--text-reading);
+  color: var(--color-text-secondary);
+  max-width: 40ch;
+}
+
 .auth-page__form {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.auth-page__field-label {
+  font: var(--text-body-md);
+  color: var(--color-text);
+  margin-bottom: calc(-1 * var(--space-2));
+}
+
+.auth-page__form .button {
+  width: 100%;
+  justify-content: center;
+  margin-top: var(--space-2);
 }
 
 .auth-page__error {
@@ -27,9 +70,15 @@
   color: var(--color-danger-dark);
 }
 
+.auth-page__notice {
+  font: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
 .auth-page__switch {
   font: var(--text-body-md);
   color: var(--color-text-secondary);
+  text-align: center;
 }
 
 .auth-page__switch a {
@@ -38,4 +87,35 @@
 
 .auth-page__switch a:hover {
   color: var(--color-primary-hover);
+}
+
+.auth-page__trust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+  font: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+.auth-page__trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.auth-page__trust .icon {
+  color: var(--color-success);
+}
+
+@media (max-width: 480px) {
+  .auth-page__form {
+    padding: var(--space-4);
+  }
+
+  .auth-page {
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-5);
+    gap: var(--space-4);
+  }
 }
