@@ -106,7 +106,7 @@ Esta sprint ficou com subdomínios de plataforma (`*.vercel.app` / `*.onrender.c
 3. Repita para o frontend: URL da Vercel, path `/`.
 4. Configure um contato de alerta (e-mail é suficiente para começar).
 
-> No plano free do Render, um ping a cada 5 minutos no `/health` também tem o efeito colateral de manter o serviço "acordado" (evita o cold-start de 30-50s mencionado no Passo 1) — dois problemas resolvidos pela mesma configuração.
+> No plano free do Render, um ping a cada 5 minutos no `/health` também mantém o serviço "acordado" e evita o cold start de 30-50s mencionado no Passo 1. **Esse monitor não está ativo hoje:** em 10/12/2026, uma requisição a `/health` em produção levou 46 s para responder, o tempo de um serviço acordando. Até ele ser criado, o cold start acontece e o frontend lida com ele (espera de até 60 s e aviso "Acordando o servidor…", ver `docs/ARCHITECTURE.md`).
 
 ## Sentry
 
