@@ -65,13 +65,15 @@ Agora que a URL da Vercel existe:
    (Se depois adicionar um domínio próprio, é só colocar os dois separados por vírgula: `CORS_ORIGIN=https://glossio-abc123.vercel.app,https://glossio.com` — o código já suporta lista.)
 3. Salvar reinicia o serviço automaticamente.
 
-## Passo 4 — Ajustar a CSP definitiva do frontend
+## Passo 4 — Conferir a CSP do frontend
 
-O `vercel.json` já vem com uma Content-Security-Policy completa, mas com um placeholder no `connect-src`:
+O `vercel.json` já vem com a Content-Security-Policy completa, e o `connect-src` já libera o backend em produção (`https://glossio-backend.onrender.com`). Só é preciso mexer se o backend tiver outra URL (outro nome de serviço no Render ou um domínio próprio):
 
 1. Abra `vercel.json` neste repositório.
-2. Troque `https://REPLACE-WITH-YOUR-RENDER-BACKEND-URL.onrender.com` pela URL real do Passo 1.
+2. No `connect-src`, troque `https://glossio-backend.onrender.com` pela URL do Passo 1.
 3. Commit + push — a Vercel re-deploya automaticamente a cada push no branch conectado.
+
+Sem isso, o navegador bloqueia toda chamada `fetch` para a API.
 
 ## Passo 5 — Validar tudo
 
@@ -104,7 +106,7 @@ Esta sprint ficou com subdomínios de plataforma (`*.vercel.app` / `*.onrender.c
 3. Repita para o frontend: URL da Vercel, path `/`.
 4. Configure um contato de alerta (e-mail é suficiente para começar).
 
-> No plano free do Render, um ping a cada 5 minutos no `/health` também tem o efeito colateral de manter o serviço "acordado" (evita o cold-start de 30-50s mencionado no Passo 1) — dois problemas resolvidos pela mesma configuração.
+> No plano free do Render, um ping a cada 5 minutos no `/health` também mantém o serviço "acordado" e evita o cold start de 30-50s mencionado no Passo 1. **Esse monitor não está ativo hoje:** em 10/12/2026, uma requisição a `/health` em produção levou 46 s para responder, o tempo de um serviço acordando. Até ele ser criado, o cold start acontece e o frontend lida com ele (espera de até 60 s e aviso "Acordando o servidor…", ver `docs/ARCHITECTURE.md`).
 
 ## Sentry
 

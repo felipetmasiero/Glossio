@@ -47,7 +47,7 @@ curl -i -H "Origin: $FRONTEND_URL" $BACKEND_URL/api/auth/me
 
 - [ ] Abrir o DevTools (aba Console) em `$FRONTEND_URL` e navegar pelo app inteiro (Home, Explore, um vídeo, Search, Profile) - **nenhum** erro de `Content-Security-Policy` deve aparecer no console.
 - [ ] Especificamente: um vídeo do Explore deve tocar (confirma que `frame-src`/`script-src` para YouTube está correto) e as fontes devem carregar (confirma `font-src`/`style-src` para Google Fonts).
-- [ ] Confirmar que o `connect-src` no `vercel.json` foi mesmo trocado do placeholder pela URL real do backend (ver `docs/DEPLOY.md` Passo 4) - sem isso, toda chamada `fetch` para a API é bloqueada pelo próprio navegador.
+- [ ] Confirmar que o `connect-src` no `vercel.json` contém a URL real do backend (ver `docs/DEPLOY.md` Passo 4) - sem isso, toda chamada `fetch` para a API é bloqueada pelo próprio navegador.
 
 ## 6. HSTS
 
@@ -80,7 +80,7 @@ npx lighthouse $FRONTEND_URL --preset=desktop --only-categories=performance,acce
 
 ## 10. Playwright contra a URL real
 
-⚠️ Isto cria contas de teste **reais** no banco de produção e exercita os rate limiters reais (5 logins/15min, 3 registros/hora). Rodar uma vez logo após o deploy é um smoke test válido; não rodar repetidamente contra produção com usuários reais já usando o app.
+⚠️ Isto cria contas de teste **reais** no banco de produção e exercita os rate limiters reais (5 logins falhos/15min, 20 registros/hora por cliente, ver `backend/src/middlewares/rateLimiters.js`). Rodar uma vez logo após o deploy é um smoke test válido; não rodar repetidamente contra produção com usuários reais já usando o app.
 
 ```bash
 PLAYWRIGHT_BASE_URL=$FRONTEND_URL npx playwright test
