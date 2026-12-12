@@ -44,3 +44,7 @@ Ver [`docs/DEPLOY.md`](docs/DEPLOY.md) para o passo a passo completo (Vercel + R
 - [`docs/PRODUCTION_CHECKLIST.md`](docs/PRODUCTION_CHECKLIST.md) — checklist de validação pós-deploy
 
 Outros documentos de produto/design: [`PRODUCT.md`](PRODUCT.md), [`VISION.md`](VISION.md), [`DESIGN.md`](DESIGN.md), [`EXPLORE_ARCHITECTURE.md`](EXPLORE_ARCHITECTURE.md).
+
+## Licença
+
+[MIT](LICENSE)

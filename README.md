@@ -225,3 +225,7 @@ Glossio started from a simple frustration: most language apps reward opening the
 ## Author
 
 Built by [felipetmasiero](https://github.com/felipetmasiero).
+
+## License
+
+[MIT](LICENSE)
