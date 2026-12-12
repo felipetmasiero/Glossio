@@ -23,8 +23,8 @@ const STEPS = [
     }
 ];
 
-// `steps` lets another page (e.g. /professores) reuse the same numbered
-// list with its own content; the landing passes nothing and gets STEPS.
+// `steps` lets another page reuse the same numbered list with its own
+// content; the landing passes nothing and gets STEPS.
 export function HowItWorksSection({ steps = STEPS }) {
 
     return (
