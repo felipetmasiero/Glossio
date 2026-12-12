@@ -15,7 +15,7 @@ curl -i $BACKEND_URL/ready
 curl -i $BACKEND_URL/metrics
 ```
 - [ ] `/health` responde `200` imediatamente (não depende do banco).
-- [ ] `/ready` responde `200` (confirma que consegue falar com o Postgres).
+- [ ] `/ready` responde `200` (confirma que consegue falar com o Postgres na Neon).
 - [ ] `/metrics` responde `200` com contadores.
 
 Se o serviço está no plano free do Render e ficou inativo, a **primeira** requisição pode demorar 30-50s (cold start) — isso é esperado, não é falha.
@@ -64,8 +64,8 @@ curl -sI $BACKEND_URL/health | grep -i strict-transport-security
 
 ## 8. Backup configurado
 
-- [ ] Confirmar no dashboard do Render se `glossio-db` está em plano pago com backup automático, **ou** que um processo de backup manual (`docs/BACKUP_RESTORE.md`) já foi executado ao menos uma vez com sucesso.
-- [ ] Se ainda no plano free: anotar a data de criação do banco (expira em 30 dias sem aviso automático confiável - acompanhar manualmente).
+- [ ] Confirmar no console da Neon a janela de restauração (histórico) do plano atual, **e** que um backup manual com `pg_dump` (`docs/BACKUP_RESTORE.md`) já foi executado ao menos uma vez com sucesso.
+- [ ] Confirmar que não existe mais nenhum banco Postgres no Render (o free de lá expira em 30 dias; ver comentários em `render.yaml`).
 
 ## 9. Lighthouse em produção
 

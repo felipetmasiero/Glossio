@@ -1,6 +1,6 @@
 # Deploy — Glossio em produção
 
-Guia passo a passo para colocar o Glossio no ar: frontend na Vercel, backend + Postgres no Render.
+Guia passo a passo para colocar o Glossio no ar: frontend na Vercel, backend no Render e Postgres na Neon.
 
 Como Vercel e Render não sabem a URL um do outro antes de existirem, o deploy acontece em **duas passadas**: primeiro o backend (para ter uma URL), depois o frontend apontando para ela, e por fim uma volta ao backend para liberar o CORS para a URL real do frontend.
 
@@ -9,21 +9,29 @@ Como Vercel e Render não sabem a URL um do outro antes de existirem, o deploy a
 - Repositório no GitHub com este código já enviado (`git push`).
 - Conta na [Vercel](https://vercel.com) (login com GitHub é o mais simples).
 - Conta no [Render](https://render.com) (login com GitHub também).
+- Conta na [Neon](https://neon.tech) (plano free).
 
-## Passo 1 — Backend + Postgres no Render
+## Passo 0 — Postgres na Neon
 
-O arquivo [`render.yaml`](../render.yaml) na raiz do repositório já descreve os dois recursos (web service + banco). Usar o Blueprint é o caminho mais rápido:
+O banco não fica no Render: o Postgres free de lá expira em 30 dias e, quando expirou, derrubou o cadastro sem que o serviço parecesse fora do ar (os comentários em [`render.yaml`](../render.yaml) contam o caso). O free da Neon não expira.
+
+1. No console da Neon, crie um projeto numa região **US West**, perto do serviço do Render em Oregon.
+2. Copie a connection string **direta**, sem pooling (o host não pode conter `-pooler`): o backend é um único processo Node de vida longa e o `prisma migrate deploy` do start não roda migrations pelo pooler.
+3. Guarde essa string para o Passo 1. Ela é uma credencial: não a coloque em arquivo versionado.
+
+## Passo 1 — Backend no Render
+
+O arquivo [`render.yaml`](../render.yaml) na raiz do repositório descreve o web service. Usar o Blueprint é o caminho mais rápido:
 
 1. No dashboard do Render, **New > Blueprint**.
 2. Conecte o repositório GitHub do Glossio.
-3. Render lê `render.yaml` e propõe criar:
-   - `glossio-db` — Postgres gerenciado (plano free).
-   - `glossio-backend` — Web Service Node, com `rootDir: backend`.
-4. Antes de confirmar, Render vai pedir o valor de `CORS_ORIGIN` (marcado como `sync: false` no blueprint, ou seja, não tem valor automático). Deixe como `http://localhost:5173` por enquanto — **você volta aqui no Passo 3** para trocar pela URL real da Vercel.
+3. Render lê `render.yaml` e propõe criar `glossio-backend` — Web Service Node, com `rootDir: backend`. Nenhum banco é criado no Render.
+4. Antes de confirmar, Render vai pedir os valores marcados como `sync: false` no blueprint:
+   - `DATABASE_URL`: a connection string direta da Neon do Passo 0.
+   - `CORS_ORIGIN`: deixe `http://localhost:5173` por enquanto — **você volta aqui no Passo 3** para trocar pela URL real da Vercel.
 5. Confirme. Render vai:
-   - Provisionar o Postgres.
    - Rodar `npm install && npx prisma generate` (build).
-   - Rodar `npx prisma migrate deploy && npm start` (start) — isso aplica todas as migrations existentes no banco novo.
+   - Rodar `npx prisma migrate deploy && npm start` (start) — isso aplica todas as migrations existentes no banco da Neon. Se o banco estiver inacessível, o deploy falha e o Render continua servindo o processo antigo; confira o log do deploy.
 6. Quando o serviço subir, copie a URL pública (algo como `https://glossio-backend.onrender.com`).
 7. Valide que subiu corretamente:
    ```bash
@@ -32,7 +40,7 @@ O arquivo [`render.yaml`](../render.yaml) na raiz do repositório já descreve o
    ```
    Ambos devem responder `200` com um JSON de status.
 
-> **Nota sobre o plano free do Render**: web services free "dormem" após 15 minutos sem tráfego e levam ~30-50s para acordar na primeira requisição depois disso. Isso é esperado e não é um bug — veja `docs/PRODUCTION_CHECKLIST.md` para o que isso significa na prática (e considere um plano pago antes de divulgar a URL amplamente, se a latência de "acordar" for um problema).
+> **Nota sobre o plano free do Render**: web services free "dormem" após 15 minutos sem tráfego e levam ~30-50s para acordar na primeira requisição depois disso. Isso é esperado e não é um bug. O frontend já lida com isso: login e cadastro esperam até 60 s e mostram "Acordando o servidor…" (ver `docs/ARCHITECTURE.md`). Considere um plano pago se a latência de "acordar" for um problema.
 
 ## Passo 2 — Frontend na Vercel
 
@@ -100,4 +108,4 @@ Esta sprint ficou com subdomínios de plataforma (`*.vercel.app` / `*.onrender.c
 
 ## Sentry
 
-Não configurado nesta sprint (decisão explícita — ver `docs/PRODUCTION_CHECKLIST.md`). Para adicionar depois, sem precisar repetir nenhum passo deste guia: criar conta em sentry.io, gerar um DSN por projeto (frontend e backend são projetos separados no Sentry), adicionar `@sentry/react`/`@sentry/node` e inicializar com o DSN via variável de ambiente (`VITE_SENTRY_DSN` / `SENTRY_DSN`).
+O frontend já tem integração opcional com Sentry, sem dependência npm: em produção, se `VITE_SENTRY_DSN` estiver definida na Vercel, `src/utils/errorTracking/sentryClient.js` carrega o SDK do CDN e os erros passam a ser enviados (ver `docs/OBSERVABILITY.md`). Sem a variável, nada é carregado. O backend não tem Sentry.
