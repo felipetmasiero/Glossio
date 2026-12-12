@@ -7,6 +7,10 @@ Lidas em build-time pelo Vite (`import.meta.env.*`) — mudar uma variável exig
 | Variável | Obrigatória | Exemplo em produção | Descrição |
 |---|---|---|---|
 | `VITE_API_URL` | Não (tem fallback de dev) | `https://glossio-backend.onrender.com/api` | Base URL do backend. Sem ela, usa `http://localhost:4000/api` (só funciona em dev local). **Deve incluir `/api` no final.** |
+| `VITE_GA_MEASUREMENT_ID` | Não | `G-XXXXXXXXXX` | ID da propriedade GA4. Os eventos só são enviados num build de produção com ela definida; vazia, o analytics não faz nada. Ver `src/utils/analytics/config.js`. |
+| `VITE_GA_DEBUG` | Não | (vazia) | `true` loga cada evento no console e, em produção, marca os hits com `debug_mode` para aparecerem no DebugView do GA4. |
+| `VITE_SENTRY_DSN` | Não | DSN do projeto no Sentry | Ativa o envio de erros ao Sentry num build de produção (o SDK é carregado do CDN). Vazia, o Sentry não é carregado; a captura e o log local de erros funcionam mesmo assim. Ver `src/utils/errorTracking/config.js`. |
+| `VITE_SENTRY_DEBUG` | Não | (vazia) | `true` loga no console quando o rastreamento de erros inicia sem DSN. |
 
 ## Backend (`backend/.env`, ver `backend/.env.example`)
 
