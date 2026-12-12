@@ -80,7 +80,7 @@ npx lighthouse $FRONTEND_URL --preset=desktop --only-categories=performance,acce
 
 ## 10. Playwright contra a URL real
 
-⚠️ Isto cria contas de teste **reais** no banco de produção e exercita os rate limiters reais (5 logins/15min, 3 registros/hora). Rodar uma vez logo após o deploy é um smoke test válido; não rodar repetidamente contra produção com usuários reais já usando o app.
+⚠️ Isto cria contas de teste **reais** no banco de produção e exercita os rate limiters reais (5 logins falhos/15min, 20 registros/hora por cliente, ver `backend/src/middlewares/rateLimiters.js`). Rodar uma vez logo após o deploy é um smoke test válido; não rodar repetidamente contra produção com usuários reais já usando o app.
 
 ```bash
 PLAYWRIGHT_BASE_URL=$FRONTEND_URL npx playwright test
