@@ -1,30 +1,25 @@
-# Backup e Restore — PostgreSQL (Render)
+# Backup e Restore — PostgreSQL (Neon)
 
-## ⚠️ Importante sobre o plano free do Render
+O banco de produção roda na Neon, não no Render: o Postgres free do Render expira em 30 dias e já derrubou o cadastro uma vez (ver comentários em `render.yaml`). O plano free da Neon não expira.
 
-Bancos Postgres gratuitos no Render **expiram após 30 dias** e não têm backup automático. Isso é adequado para desenvolver/testar, mas é um risco real de perda de dados assim que existirem usuários reais. Antes de divulgar a URL de produção:
+## Restauração na própria Neon
 
-- Faça upgrade do banco (`glossio-db`) para um plano pago no dashboard do Render, **ou**
-- Configure backups manuais recorrentes (Passo abaixo) enquanto estiver no plano free, com disciplina de rodar isso com frequência.
-
-## Backup automático (plano pago)
-
-Nos planos pagos, o Render já faz backups diários automaticamente, com retenção que varia por plano (confira o período exato no dashboard do banco → aba **Backups**, já que a política pode mudar). Nenhuma configuração adicional é necessária — só garantir que o plano contratado inclui isso.
+A Neon guarda um histórico do banco que permite restaurar para um momento anterior (pelo console, em **Restore**/**Branches**). O tamanho dessa janela depende do plano e pode mudar: confira no console do projeto. Essa janela é curta para servir de backup de longo prazo, então mantenha também o backup manual abaixo.
 
 ## Backup manual (`pg_dump`)
 
-Útil como complemento ao backup automático, ou como único backup se ainda estiver no plano free.
+Garante uma cópia fora da Neon, que sobrevive a um incidente na própria plataforma.
 
-1. No dashboard do Render, abra `glossio-db` → copie a **External Connection String** (não a interna — essa só funciona de dentro da rede do Render).
-2. Rode localmente (precisa do `pg_dump` do PostgreSQL 16.x instalado):
+1. No console da Neon, abra o projeto → **Connect** e copie a connection string **direta** (sem `-pooler` no host).
+2. Rode localmente (precisa do `pg_dump` com versão igual ou maior que a do Postgres do projeto na Neon):
    ```bash
-   pg_dump "postgresql://usuario:senha@host:5432/banco" \
+   pg_dump "postgresql://usuario:senha@host/banco?sslmode=require" \
      --format=custom \
      --file="glossio-backup-$(date +%Y%m%d-%H%M%S).dump"
    ```
-3. Guarde o arquivo `.dump` em um lugar durável (um bucket S3/similar, ou ao menos fora da própria máquina) — o objetivo é sobreviver a um incidente que afete tanto o Render quanto a sua máquina local.
+3. Guarde o arquivo `.dump` em um lugar durável (um bucket S3/similar, ou ao menos fora da própria máquina) — o objetivo é sobreviver a um incidente que afete tanto a Neon quanto a sua máquina local.
 
-Um cron/agendador (GitHub Actions com um secret da connection string, por exemplo) pode automatizar esse passo com uma frequência definida, se optar por não pagar o plano com backup automático.
+Um cron/agendador (GitHub Actions com um secret da connection string, por exemplo) pode automatizar esse passo com uma frequência definida.
 
 ## Restore
 
@@ -32,7 +27,7 @@ Um cron/agendador (GitHub Actions com um secret da connection string, por exempl
 
 ```bash
 pg_restore \
-  --dbname="postgresql://usuario:senha@host:5432/banco" \
+  --dbname="postgresql://usuario:senha@host/banco?sslmode=require" \
   --clean --if-exists \
   glossio-backup-20260803-120000.dump
 ```

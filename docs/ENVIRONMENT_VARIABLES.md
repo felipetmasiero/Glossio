@@ -14,7 +14,7 @@ Lidas em runtime, todas centralizadas em `backend/src/config/env.js` (nenhum out
 
 | Variável | Obrigatória | Exemplo em produção | Descrição |
 |---|---|---|---|
-| `DATABASE_URL` | **Sim** | fornecida automaticamente pelo Render (via `render.yaml`) | Connection string do Postgres. App recusa subir sem ela. |
+| `DATABASE_URL` | **Sim** | connection string **direta** da Neon (sem `-pooler` no host), digitada à mão no Render (`sync: false` no `render.yaml`) | Connection string do Postgres. App recusa subir sem ela. |
 | `JWT_SECRET` | **Sim** | gerado automaticamente pelo Render (`generateValue: true` no blueprint) | Segredo de assinatura dos tokens JWT. App recusa subir sem ele. **Nunca reusar o valor de dev/exemplo em produção.** |
 | `JWT_EXPIRES_IN` | Não (padrão `7d`) | `7d` | Validade do token JWT. Aceita qualquer formato do `jsonwebtoken` (`"7d"`, `"1h"`, etc.). |
 | `PORT` | Não (padrão `4000`) | fornecida automaticamente pelo Render | Porta em que o Express escuta. Render injeta essa variável sozinho — não precisa configurar manualmente. |
@@ -25,7 +25,8 @@ Lidas em runtime, todas centralizadas em `backend/src/config/env.js` (nenhum out
 ## Onde cada uma é configurada em produção
 
 - **Frontend**: painel da Vercel → Project → Settings → Environment Variables.
-- **Backend**: painel do Render → Service → Environment. As marcadas como `generateValue`/`fromDatabase` no `render.yaml` são preenchidas automaticamente pelo Render no primeiro deploy via Blueprint; as demais podem ser editadas a qualquer momento (o serviço reinicia sozinho ao salvar).
+- **Backend**: painel do Render → Service → Environment. As marcadas como `generateValue` no `render.yaml` são preenchidas automaticamente pelo Render no primeiro deploy via Blueprint; as marcadas como `sync: false` (`DATABASE_URL`, `CORS_ORIGIN`) são digitadas à mão. Todas podem ser editadas a qualquer momento (o serviço reinicia sozinho ao salvar).
+- **Banco**: a connection string vem do console da Neon (ver `docs/DEPLOY.md`, Passo 0).
 
 ## Segurança
 

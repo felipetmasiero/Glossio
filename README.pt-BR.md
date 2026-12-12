@@ -36,7 +36,7 @@ npx eslint .                          # lint (frontend + backend)
 
 ## Deploy
 
-Ver [`docs/DEPLOY.md`](docs/DEPLOY.md) para o passo a passo completo (Vercel + Render). Documentação relacionada:
+Ver [`docs/DEPLOY.md`](docs/DEPLOY.md) para o passo a passo completo (Vercel + Render + Neon). Documentação relacionada:
 
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — como as peças se encaixam
 - [`docs/ENVIRONMENT_VARIABLES.md`](docs/ENVIRONMENT_VARIABLES.md) — toda variável de ambiente, o que faz e onde configurar
@@ -44,3 +44,7 @@ Ver [`docs/DEPLOY.md`](docs/DEPLOY.md) para o passo a passo completo (Vercel + R
 - [`docs/PRODUCTION_CHECKLIST.md`](docs/PRODUCTION_CHECKLIST.md) — checklist de validação pós-deploy
 
 Outros documentos de produto/design: [`PRODUCT.md`](PRODUCT.md), [`VISION.md`](VISION.md), [`DESIGN.md`](DESIGN.md), [`EXPLORE_ARCHITECTURE.md`](EXPLORE_ARCHITECTURE.md).
+
+## Licença
+
+[MIT](LICENSE)
