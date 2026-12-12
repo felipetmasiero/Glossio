@@ -36,7 +36,7 @@ npx eslint .                          # lint (frontend + backend)
 
 ## Deploy
 
-Ver [`docs/DEPLOY.md`](docs/DEPLOY.md) para o passo a passo completo (Vercel + Render). Documentação relacionada:
+Ver [`docs/DEPLOY.md`](docs/DEPLOY.md) para o passo a passo completo (Vercel + Render + Neon). Documentação relacionada:
 
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — como as peças se encaixam
 - [`docs/ENVIRONMENT_VARIABLES.md`](docs/ENVIRONMENT_VARIABLES.md) — toda variável de ambiente, o que faz e onde configurar
