@@ -5,8 +5,8 @@
 ```
 ┌─────────────────────┐         HTTPS/JSON         ┌──────────────────────┐         ┌──────────────┐
 │   Frontend (SPA)     │ ─────────────────────────▶ │   Backend (API)      │ ───────▶│  PostgreSQL   │
-│   React 19 + Vite    │ ◀───────────────────────── │   Node + Express     │ ◀───────│  (Render)     │
-│   Vercel              │                            │   Render             │         │  gerenciado   │
+│   React 19 + Vite    │ ◀───────────────────────── │   Node + Express     │ ◀───────│  (Neon)       │
+│   Vercel              │                            │   Render             │         │  serverless   │
 └─────────────────────┘                            └──────────────────────┘         └──────────────┘
         │
         ▼
@@ -17,7 +17,11 @@
 
 - **Frontend**: SPA React 19 (Vite), PWA instalável (service worker via `vite-plugin-pwa`, estratégia `injectManifest`), roteamento client-side (`react-router-dom`), hospedado como site estático na Vercel.
 - **Backend**: API JSON stateless (Express), autenticação via JWT, hospedado como Web Service no Render.
-- **Banco**: PostgreSQL gerenciado pelo Render, acessado via Prisma ORM.
+- **Banco**: PostgreSQL na Neon (plano free, sem data de expiração), acessado via Prisma ORM pela connection string direta (não a "-pooler"), configurada à mão como `DATABASE_URL` no Render. O banco saiu do Render porque o Postgres free de lá expira em 30 dias e derrubou o cadastro em setembro de 2026; os comentários em `render.yaml` explicam o caso.
+
+### Plano free do Render: cold start
+
+O web service free do Render dorme depois de ~15 minutos sem tráfego e leva de 30 a 50 s para acordar. Por isso, login e cadastro esperam até 60 s pela resposta (`COLD_START_TIMEOUT_MS` em `src/api/httpClient.js`; as demais chamadas continuam com 15 s), as telas de login e cadastro fazem um ping em `/health` assim que abrem, e, se o envio passa de 5 s, mostram o aviso "Acordando o servidor…" (`src/hooks/useColdStartNotice.js`).
 
 Não há SSR, não há sessão server-side, não há upload de arquivos — cada requisição HTTP é independente e autenticada só pelo header `Authorization: Bearer <jwt>`.
 
@@ -69,10 +73,11 @@ Conteúdo (`data/`) é 100% estático e versionado no repositório — não exis
 |---|---|---|
 | Frontend estático + CDN | Vercel | Deploy automático a cada push no branch conectado |
 | Backend (Node/Express) | Render Web Service | `render.yaml` na raiz descreve o serviço |
-| Banco (Postgres) | Render managed database | Backups automáticos no plano pago (ver `BACKUP_RESTORE.md`) |
-| HTTPS | Automático (Vercel + Render) | Certificados Let's Encrypt geridos pela plataforma |
+| Banco (Postgres) | Neon | Fora do Render (ver comentários em `render.yaml`); restauração e backup em `BACKUP_RESTORE.md` |
+| HTTPS | Automático (Vercel + Render) | Certificados Let's Encrypt geridos pela plataforma; conexão com a Neon exige TLS |
 | Monitoramento | UptimeRobot (externo) | Ping em `/health` a cada 5min |
 | Observabilidade interna | `/health`, `/ready`, `/metrics` | Ver `backend/src/controllers/healthController.js` |
-| Rastreamento de erros | Não configurado | Sentry deixado como próximo passo opcional (ver `DEPLOY.md`) |
+| Rastreamento de erros | Sentry (opcional, só frontend) | Ativado em produção quando `VITE_SENTRY_DSN` está definida; SDK carregado do CDN por `src/utils/errorTracking/sentryClient.js` (ver `OBSERVABILITY.md`) |
+| Analytics | GA4 | Camada em `src/utils/analytics` (eventos em `analyticsEvents.js`, envio por `trackEvent`); ver `ANALYTICS_INCIDENT.md` |
 
 Veja `docs/ENVIRONMENT_VARIABLES.md` para a lista completa de variáveis e `docs/DEPLOY.md` para o passo a passo de deploy.
